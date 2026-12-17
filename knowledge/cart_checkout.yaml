@@ -1,0 +1,22 @@
+area: checkout
+description: Product listing, cart and checkout flow
+rules:
+  - Adding a product changes its button to "Remove" and increments the cart badge.
+  - Checkout step one requires First Name, Last Name and Postal Code.
+  - Item total equals the sum of item prices; tax is added on the overview page.
+  - Finishing checkout shows "Thank you for your order!" and empties the cart.
+  - Sorting supports Name (A-Z, Z-A) and Price (low-high, high-low).
+scenarios:
+  - Add one, several and all products; badge count matches.
+  - Remove an item from inventory page and from cart page.
+  - Checkout with each required field missing.
+  - Price total on overview matches product prices from the testdb products table.
+  - Cancel at each checkout step returns to the previous page.
+known_issues:
+  - id: KI-CART-1
+    summary: problem_user shows the same wrong image for all products (intentional app bug).
+  - id: KI-CART-2
+    summary: error_user cannot complete some checkout steps (intentional app bug).
+best_practices:
+  - Validate prices against the testdb products table rather than hard-coding values.
+  - Reset app state (burger menu > Reset App State) between cart tests to avoid leaking state.

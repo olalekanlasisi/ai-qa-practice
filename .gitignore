@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Local data (TCM database, test data, vector index): rebuilt by scripts
+data/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+
+# Local settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+.DS_Store

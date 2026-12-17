@@ -1,0 +1,20 @@
+area: login
+description: Authentication for Sauce Demo (https://www.saucedemo.com)
+rules:
+  - Username and password are both required; the error banner names the missing field.
+  - All test users share the password "secret_sauce" (public demo credentials).
+  - A successful login redirects to /inventory.html.
+  - locked_out_user must be rejected with an error containing "locked out".
+  - The error banner can be dismissed with its X button.
+scenarios:
+  - Valid login for each non-locked user type.
+  - Empty username, empty password, both empty.
+  - Wrong password for a valid username.
+  - Direct navigation to /inventory.html without logging in must show an error on the login page.
+  - Logout from the burger menu returns to the login page and clears the session.
+known_issues:
+  - id: KI-LOGIN-1
+    summary: performance_glitch_user login takes ~5s; use longer timeouts, do not report as failure.
+best_practices:
+  - Locate elements by data-test attributes (username, password, login-button, error).
+  - Keep credentials in test data or fixtures, never hard-code them across many specs.

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "tcm": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_servers/tcm_server.py"]
+    },
+    "kb": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_servers/kb_server.py"]
+    },
+    "testdb": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_servers/db_server.py"]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headersHelper": "printf '{\"Authorization\": \"Bearer %s\"}' \"$(tr -d '[:space:]' < ~/.config/ai-qa/github_token)\""
+    }
+  }
+}
